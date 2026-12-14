@@ -7,5 +7,8 @@ export default defineConfig({
   plugins: [tailwindcss(), sveltekit()],
   server: {
     allowedHosts: ["harshnj-garuda"]
+  },
+  ssr: {
+    noExternal: ["layerchart", "layercake"]
   }
 })
