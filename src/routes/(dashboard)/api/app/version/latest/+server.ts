@@ -44,6 +44,11 @@ export const GET: RequestHandler = async ({ request, url, locals }) => {
         buildNumber: latest.buildNumber,
         releaseNotes: latest.releaseNotes,
         isMandatory: latest.isMandatory,
+        // TODO: Avoid Breaking change for old client versions. Remove this in next update.
+        // 1 month expiry URL of prod apk
+        // FIXME: Set the actual new version apk download url here (supabase.co prod url)
+        downloadUrl:
+          "https://jxohgigcnnubddmzvske.supabase.co/storage/v1/object/sign/apk_releases/0.4.0-7/freyza-employee-app-v0.4.0-pre-7.apk?token=eyJraWQiOiIzYjMwOWRhMS1kZTJjLTRiNTMtOTg1Zi05YzFmYjUxYTgzNmIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcGtfcmVsZWFzZXMvMC40LjAtNy9mcmV5emEtZW1wbG95ZWUtYXBwLXYwLjQuMC1wcmUtNy5hcGsiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUwNDE4LCJleHAiOjE3OTc5NTUyMTh9.Tg0TTl7wuwd_y1Y3KfXC4aW4IJRM4VQ2H_iho6_J934",
         fileSizeMb
       }
     })
